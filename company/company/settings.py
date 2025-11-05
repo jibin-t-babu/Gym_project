@@ -138,7 +138,6 @@ MESSAGE_TAGS={
 # settings.py
 
 # For development: prints reset link to terminal
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 LOGIN_URL = 'login/'
 
