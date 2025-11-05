@@ -9,8 +9,6 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.csrf import csrf_exempt
 from django.http import JsonResponse
 
-# openai.api_key = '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'
-# Create your views here.
 def Home(request):
     return render(request,"index.html")
 
