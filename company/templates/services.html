@@ -1,0 +1,194 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Services | IronFit Gym</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #121212;
+      color: #f8f9fa;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .navbar {
+      background-color: #000;
+      box-shadow: 0 2px 10px rgba(255, 215, 0, 0.2);
+    }
+
+    .navbar-brand {
+      color: #FFD700 !important;
+      font-weight: bold;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .navbar-nav .nav-link {
+      color: #f8f9fa !important;
+      margin-right: 15px;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #FFD700 !important;
+    }
+
+    h2 {
+      color: #FFD700;
+      font-weight: 700;
+    }
+
+    .service-card {
+      background-color: #1e1e1e;
+      border: none;
+      border-radius: 15px;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.1);
+      padding: 25px;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+    }
+
+    .service-title {
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      background: #000;
+      color: #aaa;
+      padding: 15px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .service-card {
+        margin-bottom: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="/">GF</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon bg-light rounded"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+          <li class="nav-item"><a class="nav-link active" href="{% url 'services' %}">Services</a></li>
+          <li class="nav-item"><a class="nav-link active" href="{% url 'gallery' %}">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'contact' %}">Contact</a></li>
+          <li class="dropdown"><a class="nav-link" href="#"><span>Memberships</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+  <ul>
+    {% if request.user.is_authenticated %}
+      <li><a class="nav-link" href="{% url 'enroll' %}">Enroll</a></li>
+    {% else %}
+      <li><a class="nav-link" href="#" onclick="alert('Please Login'); return false;">Enroll</a></li>
+    {% endif %}
+     {% if request.user.is_authenticated %}
+      <li><a class="nav-link" href="{% url 'profile' %}">View Profile</a></li>
+    {% else %}
+      <li><a class="nav-link" href="#" onclick="alert('Please Login'); return false;">View Profile</a></li>
+    {% endif %}
+  </ul>
+</li>
+{% if not request.user.is_authenticated %}
+
+          <li><a class="nav-link" href="{% url 'signup' %}">Signin</a></li>
+          {% else %}
+          <li><a class="nav-link" href="{% url 'handlelogout' %}" id="logoutBtn">Logout</a></li>
+          <script>
+            document.getElementById('logoutBtn').addEventListener('click', function (e) {
+              e.preventDefault(); // Prevent immediate navigation
+              const confirmLogout = confirm("Do you want to logout?");
+              if (confirmLogout) {
+                // Proceed to logout URL
+                window.location.href = this.href;
+              }
+            });
+          </script>
+
+          {% endif%}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- Services Section -->
+  <section class="container py-5 text-center">
+    <h2 class="mb-3">Our Premium Services</h2>
+    <p class="text-secondary mb-5">
+      At IronFit Gym, we go beyond workouts — we build lifestyles. Explore our range of services designed to help you perform, transform, and sustain.
+    </p>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="service-card h-100">
+          <h5 class="service-title">Personal Training</h5>
+          <p>Get one-on-one guidance from certified trainers who tailor each session to your unique fitness goals and progress.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card h-100">
+          <h5 class="service-title">Group Fitness Classes</h5>
+          <p>Feel the energy with Yoga, Zumba, HIIT, and CrossFit sessions led by passionate instructors in a motivating environment.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card h-100">
+          <h5 class="service-title">Nutrition & Diet Plans</h5>
+          <p>Achieve results faster with customized meal plans curated by expert nutritionists to fuel your fitness journey.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card h-100">
+          <h5 class="service-title">Body Transformation Programs</h5>
+          <p>Intensive programs designed for measurable changes — strength gain, fat loss, or physique sculpting.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card h-100">
+          <h5 class="service-title">Modern Equipment</h5>
+          <p>Experience world-class strength and cardio machines designed for performance, safety, and optimal results.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="service-card h-100">
+          <h5 class="service-title">24/7 Access & Support</h5>
+          <p>No excuses — train on your schedule. Our round-the-clock access and support team keep you going every day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 IronFit Gym | All Rights Reserved
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

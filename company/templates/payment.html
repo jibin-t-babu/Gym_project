@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Page</title>
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+<body style="background-color:#f8f9fa;">
+
+<div class="container mt-5">
+  <div class="card shadow p-4 text-center" style="max-width:600px;margin:auto;border-radius:12px;">
+    <h3 class="text-primary mb-3">Confirm Your Payment</h3>
+    {% if payment_data %}
+      <p><strong>Name:</strong> {{ payment_data.fullname }}</p>
+      <p><strong>Email:</strong> {{ payment_data.email }}</p>
+      <p><strong>Membership Plan:</strong> {{ payment_data.plan }}</p>
+      <p><strong>Price:</strong> ₹{{ payment_data.price }}</p>
+    {% endif %}
+    <hr>
+    <p class="text-muted mb-4">Click the button below to complete your membership payment.</p>
+
+    <form action="{% url 'payment_success' %}" method="post">
+      {% csrf_token %}
+      <button class="btn btn-success w-100 py-2" style="font-size:18px;">
+        <i class="bi bi-credit-card"></i> Pay ₹{{ payment_data.price }}
+      </button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

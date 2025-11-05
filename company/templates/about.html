@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>About</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+
+</head>
+
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="/" class="logo d-flex align-items-center me-auto me-lg-0">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <img src="{% static 'assets/img/logo.png'%}" alt="">
+        <h1 class="sitename">GF</h1>
+        <span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/" class="active">Home<br></a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'services' %}">Services</a></li>
+          <li><a href="{% url 'gallery' %}">Gallery</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li class="dropdown"><a href="#"><span>Memberships</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              {% if request.user.is_authenticated %}
+      <li><a href="{% url 'enroll' %}">Enroll</a></li>
+    {% else %}
+      <li><a href="#" onclick="alert('Please Login'); return false;">Enroll</a></li>
+    {% endif %}
+            
+              <li><a href="{% url 'profile' %}">View Profile</a></li>
+            </ul>
+          </li>
+          {% if not request.user.is_authenticated %}
+          
+          <li><a href="{% url 'signup' %}">Signin</a></li>
+          {% else %}
+          <li><a href="{% url 'handlelogout' %}" id="logoutBtn">Logout</a></li>
+          <script>
+            document.getElementById('logoutBtn').addEventListener('click', function (e) {
+              e.preventDefault(); // Prevent immediate navigation
+              const confirmLogout = confirm("Do you want to logout?");
+              if (confirmLogout) {
+                // Proceed to logout URL
+                window.location.href = this.href;
+              }
+            });
+          </script>
+
+          {% endif%}
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+       {% if request.user.is_authenticated %}
+      <a class="btn-getstarted" href="/">Welcome - Mr.{{request.user}}</a>
+      {% endif %}
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+<!-- Hero Section -->
+<section id="hero" class="hero section dark-background position-relative" 
+  style="min-height: 100vh; overflow: hidden;">
+
+  <!-- Background Image -->
+  <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="Gym Background"
+    class="position-absolute top-0 start-0 w-100 h-100"
+    style="object-fit: cover; opacity: 0.3; z-index: 1;">
+
+  <!-- Overlay Content -->
+  <div class="container position-relative text-light py-5" style="z-index: 2;">
+    <div class="row align-items-center g-5">
+
+      <!-- Text Content -->
+      <div class="col-md-6">
+        <h1 class="display-5 fw-bold mb-4">About Our Gym</h1>
+        <p class="lead">Welcome to <strong>IronFit Gym</strong> – your ultimate fitness destination! Whether you're a beginner or a seasoned athlete, we offer the perfect space to crush your fitness goals.</p>
+        <p>Our gym features state-of-the-art equipment, expert trainers, and a motivating atmosphere that keeps you coming back.</p>
+        <ul class="list-unstyled">
+          <li>✔️ 24/7 Access</li>
+          <li>✔️ Certified Personal Trainers</li>
+          <li>✔️ Modern Cardio and Weight Machines</li>
+          <li>✔️ Group Classes: Yoga, HIIT, Zumba & More</li>
+        </ul>
+        <a href="#contact" class="btn btn-warning btn-lg mt-3">Join Now</a>
+      </div>
+
+      <!-- Image Content -->
+      <div class="col-md-6 text-center">
+        <img src="{% static 'assets/img/gymabout.jpg' %}" alt="Gym Interior"
+          class="img-fluid rounded shadow-lg"
+          style="max-height: 400px; width: 100%; object-fit: cover; border-radius: 15px;">
+      </div>
+
+    </div>
+  </div>
+</section>
+
+

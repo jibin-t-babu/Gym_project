@@ -1,0 +1,16 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Confirmation</title>
+    <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5 text-center">
+        <h2>Payment Successful!</h2>
+        <p>Thank you for enrolling. Your membership is now active.</p>
+        <a href="{% url 'profile' %}" class="btn btn-primary mt-3">Go to Profile</a>
+    </div>
+</body>
+</html>

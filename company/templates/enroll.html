@@ -1,0 +1,208 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Enrollment</title>
+
+  <!-- Favicons -->
+  <link href="{% static 'assets/img/favicon.png' %}" rel="icon">
+  <link href="{% static 'assets/img/apple-touch-icon.png' %}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Poppins:wght@400;500;700&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{% static 'assets/vendor/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/bootstrap-icons/bootstrap-icons.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/aos/aos.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/swiper/swiper-bundle.min.css' %}" rel="stylesheet">
+  <link href="{% static 'assets/vendor/glightbox/css/glightbox.min.css' %}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{% static 'assets/css/main.css' %}" rel="stylesheet">
+</head>
+
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+      <a href="/" class="logo d-flex align-items-center me-auto me-lg-0">
+        <!-- Uncomment the line below if you also wish to use an image logo -->
+        <img src="{% static 'assets/img/logo.png' %}" alt="">
+        <!-- <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="Gym Background"
+          class="position-absolute top-0 start-0 w-100 h-100" style="object-fit: cover; opacity: 0.4; z-index: 1;"> -->
+          
+        <img src="{% static 'assets/img/logo.png'%}" alt="">
+        <h1 class="sitename">GF</h1>
+        <span>.</span>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/" class="active">Home<br></a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="{% url 'services' %}">Services</a></li>
+          <li><a href="{% url 'gallery' %}">Gallery</a></li>
+          <li><a href="{% url 'contact' %}">Contact</a></li>
+          <li class="dropdown"><a href="#"><span>Memberships</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+            <ul>
+              <li><a href="{% url 'enroll' %}">Enroll</a></li>
+            
+              {% if request.user.is_authenticated %}
+      <li><a href="{% url 'profile' %}">View Profile</a></li>
+    {% else %}
+      <li><a href="#" onclick="alert('Please Login'); return false;">View Profile</a></li>
+    {% endif %}
+            </ul>
+          </li>
+          {% if not request.user.is_authenticated %}
+          
+          <li><a href="{% url 'signup' %}">Signin</a></li>
+          {% else %}
+          <li><a href="{% url 'handlelogout' %}" id="logoutBtn">Logout</a></li>
+          <script>
+            document.getElementById('logoutBtn').addEventListener('click', function (e) {
+              e.preventDefault(); // Prevent immediate navigation
+              const confirmLogout = confirm("Do you want to logout?");
+              if (confirmLogout) {
+                // Proceed to logout URL
+                window.location.href = this.href;
+              }
+            });
+          </script>
+
+          {% endif%}
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+       {% if request.user.is_authenticated %}
+      <a class="btn-getstarted" href="/">Welcome - Mr.{{request.user}}</a>
+      {% endif %}
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+<section id="hero" class="hero section dark-background position-relative" style="min-height: 100vh; overflow: hidden;">
+  <!-- Background image -->
+  <img src="{% static 'assets/img/hero-bg.jpg' %}" alt="Gym Background" 
+       class="position-absolute top-0 start-0 w-100 h-100" 
+       style="object-fit: cover; opacity: 0.4; z-index: 1;">
+
+  <!-- Text overlay -->
+  <div class="container position-absolute top-50 start-50 translate-middle text-center text-light" 
+       style="z-index: 2;"><br><br>
+    <h1 class="display-4 fw-bold">Enroll here</h1>
+    <p class="lead mb-4">Transform your fitness journey — Enroll now and achieve your goals!</p>
+    <div class="container mt-2">
+
+    <div class="row">
+    
+    <div class="col-md-3"> </div>
+    
+    <div class="col-md-6">
+    
+    
+    {% for message in messages %}
+    <div class="alert alert-{{message.tags}} alert-dismissible fade show" role="alert">
+      <strong></strong> {{message}}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+    {% endfor %}
+    
+    <form action="{% url 'enroll' %}" method="post">
+    {% csrf_token %}
+
+    <div class="form-group">
+            <input type="text" class="form-control mb-2" name="Fullname" placeholder="Enter your Fullname" required>
+            </div>
+
+   
+    
+    
+    <div class="form-group">
+    <input type="email" class="form-control mt-2" name="email" placeholder="Enter your Email" required>
+    </div>
+
+    <div class="form-group">
+
+        <select class="form-control mt-2" name="gender" id="gender" required>
+            <option selected>Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+    </div>
+
+
+     <div class="form-group">
+    <input type="number" class="form-control mt-2" name="Phonenumber" placeholder="Enter your Number" required>
+    </div>
+
+     <div class="form-group">
+    <input type="text" class="form-control mt-2" name="DOB" placeholder="Date of Birth" required>
+    </div>
+
+    <div class="form-group">
+        <select class="form-control mt-2" name="member" id="member" required>
+            <option selected>Select Membership Plan</option>
+            {% for p in Membership %}
+            <option value="{{p.plan}}">{{p.plan}} - {{p.price}}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="form-group">
+        <select class="form-control mt-2" name="trainer" id="trainer" required>
+            <option selected>Select Trainer</option>
+            {% for p in SelectTrainer %}
+            <option value="{{p.name}}">{{p.name}}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    
+     <div class="form-group">
+    <input type="text" class="form-control mt-2" name="reference" placeholder="Referred by(optional)">
+    </div>
+
+    
+     <div class="form-group">
+    <input type="text" class="form-control mt-2" name="address" placeholder="Address" required>
+    </div>
+
+    <br>
+    
+    
+    <div class="d-grid gap-2">
+      <button class="btn btn-light" type="submit">Submit</button>
+    
+    </div>
+    
+    </form>
+    
+    
+    
+    
+    </div>
+    
+    <div class="col-md-3"></div>
+    
+    </div>
+    
+    
+    
+    </div>
+    <!-- <a href="#" class="btn btn-warning btn-lg">Get Started</a> -->
+  </div>
+</section>
+
