@@ -54,5 +54,3 @@ It includes an admin panel for managing trainers, members, and payments.
 ###  Google Map Integration
 
 * Embedded map showing the gym’s location in the Contact section.
-
-⭐ *If you like this project, don’t forget to star the repository!* ⭐
